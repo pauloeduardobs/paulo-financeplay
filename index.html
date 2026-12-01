@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#08111f">
+  <meta name="description" content="Aprenda educação financeira na prática com aulas curtas, calculadora de juros compostos, tutor educativo e quizzes interativos.">
+  <meta property="og:title" content="FinancePlay — Aprenda hoje. Construa seu futuro.">
+  <meta property="og:description" content="Educação financeira interativa: simulador de juros compostos, aulas, desafios e tutor educativo.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <title>FinancePlay — Aprenda hoje. Construa seu futuro.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="data.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" aria-label="Navegação principal">
+      <div class="sidebar-top">
+        <div class="brand">Finance<span>Play</span></div>
+        <div class="tagline">Aprenda hoje. Construa seu futuro.</div>
+      </div>
+
+      <div class="navlabel">MENU PRINCIPAL</div>
+      <div class="nav-wrap">
+        <nav class="nav" id="mainNav">
+          <button type="button" class="active" data-page="dashboard" aria-current="page">
+            <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+            <span>Dashboard</span>
+          </button>
+          <button type="button" data-page="aprender">
+            <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            <span>Aprender</span>
+          </button>
+          <button type="button" data-page="juros">
+            <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+            <span>Juros compostos</span>
+          </button>
+          <button type="button" data-page="ia">
+            <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M5 19l.7 1.8L7.5 21.5l-1.8.7L5 24l-.7-1.8-1.8-.7 1.8-.7L5 19z"/></svg>
+            <span>FinancePlay IA</span>
+          </button>
+          <button type="button" data-page="quiz">
+            <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <span>Quizzes</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="sidefoot">
+        <strong>FINANCEPLAY · EDUCAÇÃO FINANCEIRA</strong>
+        <span>Aprenda no seu ritmo. Progresso salvo neste navegador.</span>
+      </div>
+    </aside>
+
+    <main>
+      <header class="top">
+        <div>
+          <div class="eyebrow">SUA JORNADA FINANCEIRA</div>
+          <h1 class="title" id="pagetitle">Seu espaço de aprendizado</h1>
+          <p class="sub" id="pagesub">Conhecimento é o primeiro investimento.</p>
+        </div>
+
+        <div class="profile-wrap">
+          <button type="button" class="avatar" id="profileBtn" aria-expanded="false" aria-controls="profileMenu" title="Resumo e opções do perfil">FP</button>
+          <div class="profile-menu" id="profileMenu" hidden>
+            <div class="profile-menu-head">
+              <strong>Seu progresso</strong>
+              <span id="profileSummaryText">0 aulas · 0 pts</span>
+            </div>
+            <button type="button" class="btn secondary small full" id="resetProgressBtn">Zerar progresso salvo</button>
+          </div>
+        </div>
+      </header>
+
+      <!-- DASHBOARD -->
+      <section class="page active" id="dashboard" aria-labelledby="pagetitle">
+        <div class="card hero">
+          <span class="pill">BEM-VINDO AO FINANCEPLAY</span>
+          <h2>Seu futuro financeiro começa pelo conhecimento.</h2>
+          <p>Aprenda conceitos importantes, teste o que sabe em desafios práticos e descubra como pequenas decisões fazem diferença ao longo do tempo.</p>
+          <div class="actions">
+            <button type="button" class="btn" data-go="aprender">Começar a aprender →</button>
+            <button type="button" class="btn secondary" data-go="juros">Experimentar calculadora</button>
+          </div>
+        </div>
+
+        <div class="grid stats">
+          <div class="card">
+            <div class="statlabel">AULAS CONCLUÍDAS</div>
+            <div class="statvalue" id="statLessons">0 / 6</div>
+            <div class="positive statnote" id="statLessonsNote">Comece sua trilha</div>
+          </div>
+          <div class="card">
+            <div class="statlabel">PONTOS NO QUIZ</div>
+            <div class="statvalue" id="statPoints">0 / 120</div>
+            <div class="positive statnote">Melhor pontuação somada</div>
+          </div>
+          <div class="card">
+            <div class="statlabel">DESAFIOS</div>
+            <div class="statvalue" id="statChallenges">0 / 3</div>
+            <div class="positive statnote">Concluídos até agora</div>
+          </div>
+          <div class="card">
+            <div class="statlabel">NÍVEL</div>
+            <div class="statvalue stat-level" id="statLevel">Iniciante</div>
+            <div class="positive statnote" id="statLevelNote">Sua jornada começou</div>
+          </div>
+        </div>
+
+        <div class="grid cols">
+          <div class="card">
+            <div class="sectionhead flush-top">
+              <div>
+                <h2>Continue aprendendo</h2>
+                <p id="dashProgressLabel">0% da trilha inicial concluída</p>
+              </div>
+              <button type="button" class="btn ghost small" data-go="aprender">Ver aulas</button>
+            </div>
+            <div class="progress" aria-label="Progresso nas aulas">
+              <span id="dashProgressBar" style="width: 0%"></span>
+            </div>
+
+            <div class="quick-list">
+              <button type="button" class="feature-btn" data-go="juros">
+                <span class="ico" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+                </span>
+                <span>
+                  <strong>Juros compostos</strong>
+                  <small>Simule aportes mensais e veja o efeito do tempo no gráfico.</small>
+                </span>
+              </button>
+              <button type="button" class="feature-btn" data-go="aprender" data-lesson-target="inflacao">
+                <span class="ico" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/></svg>
+                </span>
+                <span>
+                  <strong>O que é inflação?</strong>
+                  <small>Descubra por que os preços mudam e o poder de compra importa.</small>
+                </span>
+              </button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="sectionhead flush-top">
+              <div>
+                <h2>Desafio recomendado</h2>
+                <p>Um passo de cada vez</p>
+              </div>
+            </div>
+            <div class="feature">
+              <div class="ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+              </div>
+              <div>
+                <h3 id="dashChallengeTitle">Fundamentos e Inflação</h3>
+                <p id="dashChallengeDesc">Teste seus conhecimentos básicos e conquiste seus primeiros pontos.</p>
+                <div class="actions compact">
+                  <button type="button" class="btn small" id="dashChallengeBtn">Fazer desafio</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p class="note">FinancePlay é uma ferramenta educativa. Simulações não representam promessa de rentabilidade nem recomendação de investimento.</p>
+      </section>
+
+      <!-- APRENDER -->
+      <section class="page" id="aprender">
+        <div class="card">
+          <div class="sectionhead flush-top wrap-head">
+            <div>
+              <h2>Central de aprendizado</h2>
+              <p id="lessonsSummary">0 de 6 aulas concluídas · Conteúdos curtos para construir sua base financeira.</p>
+            </div>
+            <span class="pill" id="lessonsBadge">0% CONCLUÍDO</span>
+          </div>
+
+          <div class="progress" aria-label="Progresso total das aulas">
+            <span id="lessonsProgressBar" style="width: 0%"></span>
+          </div>
+
+          <div class="filter-row" role="group" aria-label="Filtrar aulas">
+            <button type="button" class="filter-chip active" data-filter="all">Todas</button>
+            <button type="button" class="filter-chip" data-filter="pending">Pendentes</button>
+            <button type="button" class="filter-chip" data-filter="done">Concluídas</button>
+          </div>
+
+          <div id="lessonsList"></div>
+        </div>
+      </section>
+
+      <!-- JUROS COMPOSTOS -->
+      <section class="page" id="juros">
+        <div class="grid cols">
+          <div class="card">
+            <div class="sectionhead flush-top">
+              <div>
+                <h2>Laboratório de juros compostos</h2>
+                <p>Altere os valores e explore cada ano no gráfico.</p>
+              </div>
+              <span class="pill">INTERATIVO</span>
+            </div>
+
+            <div class="fieldgrid">
+              <div class="field">
+                <label for="principal">Valor inicial (R$)</label>
+                <input id="principal" type="number" min="0" max="100000000" step="50" value="1000">
+              </div>
+              <div class="field">
+                <label for="monthly">Aporte mensal (R$)</label>
+                <input id="monthly" type="number" min="0" max="10000000" step="50" value="200">
+              </div>
+              <div class="field">
+                <label for="rate" id="rateLabel">Taxa mensal (%)</label>
+                <input id="rate" type="number" min="0" max="50" step="0.1" value="0.8">
+              </div>
+              <div class="field">
+                <label for="years">Período (anos, 1 a 50)</label>
+                <input id="years" type="number" min="1" max="50" step="1" value="10">
+              </div>
+            </div>
+
+            <div class="calc-toggles">
+              <div class="segmented" role="group" aria-label="Tipo de taxa">
+                <button type="button" class="seg-btn active" data-rate-mode="monthly">Taxa mensal</button>
+                <button type="button" class="seg-btn" data-rate-mode="annual">Taxa anual</button>
+              </div>
+              <label class="checkbox-label">
+                <input type="checkbox" id="compareSimple" checked>
+                <span>Comparar com juros simples</span>
+              </label>
+            </div>
+
+            <p class="calc-warning" id="calcWarning" role="status" aria-live="polite" hidden></p>
+
+            <div class="actions">
+              <button type="button" class="btn" id="calcBtn">Calcular simulação</button>
+              <button type="button" class="btn secondary" id="resetCalcBtn">Restaurar valores</button>
+            </div>
+
+            <div class="resultgrid">
+              <div class="result">
+                <small>Total investido</small>
+                <strong id="invested">—</strong>
+              </div>
+              <div class="result">
+                <small>Rendimentos compostos</small>
+                <strong class="positive" id="earnings">—</strong>
+              </div>
+              <div class="result">
+                <small>Patrimônio final</small>
+                <strong id="final">—</strong>
+              </div>
+            </div>
+
+            <div class="chart-wrap">
+              <div class="chart" id="chartContainer">
+                <svg id="chart" viewBox="0 0 700 240" role="img" aria-label="Gráfico de evolução do patrimônio ao longo dos anos"></svg>
+                <div class="chart-tooltip" id="chartTooltip" hidden></div>
+              </div>
+              <div class="legend">
+                <span><i class="dot"></i> Juros compostos</span>
+                <span id="legendSimple"><i class="dot yellow"></i> Juros simples</span>
+                <span><i class="dot blue"></i> Total aportado</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 class="card-title-top">Por que os juros compostos importam?</h2>
+            <p class="muted">Nos juros compostos, os rendimentos de cada período passam a fazer parte do saldo usado no cálculo dos próximos juros. É o efeito “juros sobre juros”.</p>
+            <div class="lesson static">
+              <h3>Juros simples</h3>
+              <p>Os juros incidem apenas sobre o capital que entrou no investimento, sem capitalizar rendimentos anteriores.</p>
+            </div>
+            <div class="lesson static">
+              <h3>Juros compostos</h3>
+              <p>Os juros incidem sobre todo o saldo acumulado (aportes + rendimentos passados), acelerando a curva com o tempo.</p>
+            </div>
+            <div class="lesson static">
+              <h3>Diferença na simulação</h3>
+              <p id="simpleDiffNote" class="muted-strong">Ative a comparação para ver quanto os juros compostos rendem acima dos juros simples neste cenário.</p>
+            </div>
+            <p class="note">A simulação usa taxa constante e aportes ao final de cada mês. Na prática, impostos, taxas e inflação afetam o retorno real.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- FINANCEPLAY IA -->
+      <section class="page" id="ia">
+        <div class="grid cols">
+          <div class="card">
+            <div class="sectionhead flush-top">
+              <div>
+                <h2>FinancePlay IA</h2>
+                <p>Seu espaço para tirar dúvidas sobre educação financeira.</p>
+              </div>
+              <div class="head-actions">
+                <span class="pill">TUTOR DEMO</span>
+                <button type="button" class="btn secondary small" id="clearChatBtn">Limpar</button>
+              </div>
+            </div>
+
+            <div class="chatbox" id="chatbox" aria-live="polite"></div>
+
+            <div class="suggestions" id="chatSuggestions">
+              <button type="button" data-ask="O que é inflação?">O que é inflação?</button>
+              <button type="button" data-ask="O que é renda fixa?">O que é renda fixa?</button>
+              <button type="button" data-ask="Como funcionam os juros compostos?">Juros compostos</button>
+              <button type="button" data-ask="O que é Tesouro Direto?">Tesouro Direto</button>
+              <button type="button" data-ask="O que é reserva de emergência?">Reserva de emergência</button>
+            </div>
+
+            <div class="chatrow">
+              <label for="chatinput" class="sr-only">Digite sua pergunta</label>
+              <input class="chatinput" id="chatinput" type="text" placeholder="Digite sua pergunta (ex.: ações, CDI, reserva)..." maxlength="240">
+              <button type="button" class="btn" id="sendChatBtn">Enviar</button>
+            </div>
+            <p class="note">Esta versão usa uma base educativa local (offline) com reconhecimento de temas, não uma conexão com IA generativa externa.</p>
+          </div>
+
+          <div class="card">
+            <h2 class="card-title-top">Tópicos disponíveis</h2>
+            <div class="lesson static">
+              <h3>Inflação e IPCA</h3>
+              <p>Entenda como a alta geral dos preços reduz o poder de compra.</p>
+            </div>
+            <div class="lesson static">
+              <h3>Renda fixa, Selic, CDI e FGC</h3>
+              <p>Conheça títulos públicos, CDBs, liquidez e proteção do Fundo Garantidor.</p>
+            </div>
+            <div class="lesson static">
+              <h3>Reserva de emergência e diversificação</h3>
+              <p>Aprenda como organizar sua base antes de buscar ativos de maior risco.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- QUIZZES -->
+      <section class="page" id="quiz">
+        <div class="grid cols">
+          <div class="card">
+            <div class="challenge-tabs" id="challengeTabs" role="tablist" aria-label="Desafios disponíveis"></div>
+
+            <div class="sectionhead">
+              <div>
+                <h2 id="quizTitle">Quiz financeiro</h2>
+                <p id="quizSubtitle">Cada acerto vale 10 pontos.</p>
+              </div>
+              <span class="pill" id="quizcount">PERGUNTA 1 DE 4</span>
+            </div>
+
+            <div class="progress" aria-label="Progresso no desafio">
+              <span id="quizprogress" style="width: 25%"></span>
+            </div>
+
+            <div class="quizq" id="question"></div>
+            <div id="options"></div>
+            <div id="feedback" aria-live="polite"></div>
+
+            <div class="actions">
+              <button type="button" class="btn" id="nextbtn" disabled>Próxima pergunta →</button>
+              <button type="button" class="btn secondary" id="restartQuizBtn">Recomeçar desafio</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 class="card-title-top">Como funciona?</h2>
+            <div class="feature">
+              <div class="ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a7 7 0 0 0-7 7c0 2.6 1.4 4.8 3.5 6v2.5A1.5 1.5 0 0 0 10 19h4a1.5 1.5 0 0 0 1.5-1.5V15C17.6 13.8 19 11.6 19 9a7 7 0 0 0-7-7z"/><line x1="9" y1="22" x2="15" y2="22"/></svg>
+              </div>
+              <div>
+                <h3>3 desafios temáticos</h3>
+                <p>Escolha um tema acima e responda às perguntas no seu ritmo.</p>
+              </div>
+            </div>
+            <div class="feature spaced-top">
+              <div class="ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </div>
+              <div>
+                <h3>Melhor pontuação preservada</h3>
+                <p>Você pode refazer quantas vezes quiser: seu recorde em cada desafio fica salvo.</p>
+              </div>
+            </div>
+            <div class="feature spaced-top">
+              <div class="ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+              </div>
+              <div>
+                <h3>Revisão no final</h3>
+                <p>Ao concluir, veja o resumo das questões e entenda cada conceito.</p>
+              </div>
+            </div>
+            <p class="note">Os pontos são uma forma lúdica de acompanhar seu aprendizado.</p>
+          </div>
+        </div>
+      </section>
+
+      <footer class="note footer-note">FinancePlay é um projeto demonstrativo de educação financeira. Não constitui recomendação de investimento.</footer>
+    </main>
+  </div>
+</body>
+</html>
